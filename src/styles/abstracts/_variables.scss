@@ -1,0 +1,27 @@
+/**
+ * Variables
+ *
+ * @package   sf-hello
+ * @author    sagefrog
+ * @since     1.0.0
+ */
+
+// Layout
+
+$container-width: 1180px;
+
+// Media query breakpoint additions
+$screen-xl: 1800px;
+$screen-lg: 1366px;
+$screen-md: 1024px;
+$screen-sm: 767px;
+$screen-xs: 490px;
+$screen-xxs: 390px;
+
+// Colors
+$primary-color: #03a9f4; // Medium Blue
+$secondary-color: #007bff; // Medium Blue
+$text-color: #212121; // Dark Gray
+$accent-color: #ffc107; // Gold
+$black-color: #000; // Lighter Gray
+$white-color: #fff; // Lighter Gray

@@ -1,0 +1,45 @@
+/**
+based off of https://dev.to/technoph1le/a-modern-sass-folder-structure-330f
+and https://dev.to/technoph1le/i-built-a-sass-template-you-can-just-copy-me-213o
+
+ * Stylesheet structure:
+ * src/styles/
+ *   ├── abstracts/
+ *   ├── base/
+ *   ├── components/
+ *   ├── layout/
+ *   ├── pages/
+ *   ├── themes/
+ *   ├── utilities/
+ *   ├── vendors/
+ *   └── main.scss (this file)
+ */
+
+/**
+ * Main stylesheet entry point
+ * Imports organized by SMACSS methodology
+ */
+
+// Abstracts: variables, functions, mixins
+@use 'abstracts';
+
+// Base: reset, typography, global element styles
+@use 'base';
+
+// Components: reusable UI components (buttons, cards, etc.)
+@use 'components';
+
+// Layout: page structure, grids, containers
+@use 'layout';
+
+// Pages: page-specific styles
+@use 'pages';
+
+// Themes: color schemes, dark mode, etc.
+@use 'themes';
+
+// Utilities: helper classes, spacing, display, etc.
+@use 'utilities';
+
+// Vendors: third-party styles
+@use 'vendors';

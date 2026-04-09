@@ -3,10 +3,10 @@
  */
 
 export function initSfResourcesCardsGrid() {
-  const widgets = document.querySelectorAll('.sf-resources-cards-grid');
+	const widgets = document.querySelectorAll('.sf-resources-cards-grid');
 
-  widgets.forEach((widget) => {
-    // Widget initialization logic
-    console.log('Widget initialized:', widget);
-  });
+	widgets.forEach((widget) => {
+		// Widget initialization logic
+		console.log('Widget initialized:', widget);
+	});
 }

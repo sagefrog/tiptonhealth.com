@@ -105,37 +105,49 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
       <?php if ($resources_query->have_posts()) : ?>
         <div class="sf-resources-cards-grid__items">
           <?php while ($resources_query->have_posts()) : $resources_query->the_post(); ?>
-            <article class="sf-resources-cards-grid__item">
-              <div class="sf-resources-cards-grid__item-top">
-                <?php
-                $resource_type_terms = get_the_terms(get_the_ID(), 'resource_type');
-                $resource_type_slug = '';
-                $resource_link_text = __('View', 'sagefrog');
+            <?php
+            $featured_image_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
+            $item_style = $featured_image_url
+              ? sprintf('--resource-featured-image: url("%s");', esc_url($featured_image_url))
+              : '--resource-featured-image: none;';
+            ?>
+            <article class="sf-resources-cards-grid__item" style="<?php echo esc_attr($item_style); ?>">
+              <a
+                class="sf-resources-cards-grid__item-permalink"
+                href="<?php echo esc_url(get_permalink()); ?>"
+                aria-label="<?php echo esc_attr(sprintf(__('View resource: %s', 'sagefrog'), get_the_title())); ?>"
+              >
+                <div class="sf-resources-cards-grid__item-top">
+                  <?php
+                  $resource_type_terms = get_the_terms(get_the_ID(), 'resource_type');
+                  $resource_type_slug = '';
+                  $resource_link_text = __('View', 'sagefrog');
 
-                if (! is_wp_error($resource_type_terms) && ! empty($resource_type_terms)) :
-                  $resource_type_slug = sanitize_title($resource_type_terms[0]->slug);
-                ?>
-                  <div class="sf-resources-cards-grid__item-taxonomy"><?php echo esc_html($resource_type_terms[0]->name); ?></div>
-                <?php endif; ?>
+                  if (! is_wp_error($resource_type_terms) && ! empty($resource_type_terms)) :
+                    $resource_type_slug = sanitize_title($resource_type_terms[0]->slug);
+                  ?>
+                    <div class="sf-resources-cards-grid__item-taxonomy"><?php echo esc_html($resource_type_terms[0]->name); ?></div>
+                  <?php endif; ?>
 
-                <?php
-                if (in_array($resource_type_slug, ['blog', 'news'], true)) {
-                  $resource_link_text = __('Read', 'sagefrog');
-                } elseif ($resource_type_slug === 'webinar') {
-                  $resource_link_text = __('Watch', 'sagefrog');
-                }
-                ?>
+                  <?php
+                  if (in_array($resource_type_slug, ['blog', 'news'], true)) {
+                    $resource_link_text = __('Read', 'sagefrog');
+                  } elseif ($resource_type_slug === 'webinar') {
+                    $resource_link_text = __('Watch', 'sagefrog');
+                  }
+                  ?>
 
-                <h3 class="sf-resources-cards-grid__item-title"><?php the_title(); ?></h3>
-                <a class="sf-resources-cards-grid__item-link" href="<?php echo esc_url(get_permalink()); ?>"><?php echo esc_html($resource_link_text); ?></a>
-              </div>
-              <div class="sf-resources-cards-grid__item-bottom">
-                <?php if (has_post_thumbnail()) : ?>
-                  <div class="sf-resources-cards-grid__item-thumbnail">
-                    <?php the_post_thumbnail('medium'); ?>
-                  </div>
-                <?php endif; ?>
-              </div>
+                  <h3 class="sf-resources-cards-grid__item-title"><?php the_title(); ?></h3>
+                  <span class="sf-resources-cards-grid__item-link"><?php echo esc_html($resource_link_text); ?></span>
+                </div>
+                <div class="sf-resources-cards-grid__item-bottom">
+                  <?php if (has_post_thumbnail()) : ?>
+                    <div class="sf-resources-cards-grid__item-thumbnail">
+                      <?php the_post_thumbnail('large'); ?>
+                    </div>
+                  <?php endif; ?>
+                </div>
+              </a>
             </article>
           <?php endwhile; ?>
         </div>

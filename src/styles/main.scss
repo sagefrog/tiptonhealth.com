@@ -43,3 +43,6 @@ and https://dev.to/technoph1le/i-built-a-sass-template-you-can-just-copy-me-213o
 
 // Vendors: third-party styles
 @use 'vendors';
+
+// Widgets
+@use 'elementor/widgets/resources-cards-grid';

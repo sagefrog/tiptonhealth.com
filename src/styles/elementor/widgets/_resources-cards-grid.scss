@@ -15,15 +15,27 @@
 		background: var(--leadership-blue);
 
 		&:nth-child(3n + 1) {
-					background: linear-gradient(180deg, var(--leadership-blue) 0%, var(--innovation-blue) 100%);
+			background: linear-gradient(
+				180deg,
+				var(--leadership-blue) 0%,
+				var(--innovation-blue) 100%
+			);
 		}
 
 		&:nth-child(3n + 2) {
-			background: linear-gradient(180deg, var(--essential-gray) 0%, var(--clinical-linen) 100%);
+			background: linear-gradient(
+				180deg,
+				var(--essential-gray) 0%,
+				var(--clinical-linen) 100%
+			);
 		}
 
 		&:nth-child(3n) {
-			background: linear-gradient(180deg, var(--growth-green) 0%, var(--scrub-green) 100%);
+			background: linear-gradient(
+				180deg,
+				var(--growth-green) 0%,
+				var(--scrub-green) 100%
+			);
 		}
 
 		&-top {
@@ -49,7 +61,7 @@
 		}
 
 		h3 {
-			color:#fff;
+			color: #fff;
 			margin: 30px 0 0;
 			font-family: aptos-display, sans-serif;
 			font-size: 1.5rem;
@@ -81,7 +93,7 @@
 			&::after {
 				background-image: var(--btn-arrow);
 				background-repeat: no-repeat;
-				content: "";
+				content: '';
 				display: inline-block;
 				width: 8px;
 				height: 8px;

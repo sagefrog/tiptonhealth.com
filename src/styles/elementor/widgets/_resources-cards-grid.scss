@@ -2,8 +2,108 @@
 
 .sf-resources-cards-grid {
 	// Widget container styles
+	&__items {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(306px, 1fr));
+		gap: 35px 40px;
+	}
 
-	&__title {
-		// Title styles
+	&__item {
+		overflow: hidden;
+		border-radius: 15px;
+		box-shadow: 0 10px 20px 0 rgb(0 0 0 / 25%);
+		background: var(--leadership-blue);
+
+		&:nth-child(3n + 1) {
+					background: linear-gradient(180deg, var(--leadership-blue) 0%, var(--innovation-blue) 100%);
+		}
+
+		&:nth-child(3n + 2) {
+			background: linear-gradient(180deg, var(--essential-gray) 0%, var(--clinical-linen) 100%);
+		}
+
+		&:nth-child(3n) {
+			background: linear-gradient(180deg, var(--growth-green) 0%, var(--scrub-green) 100%);
+		}
+
+		&-top {
+			height: 238px;
+			padding-inline: 30px;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 10px;
+			padding-bottom: 30px;
+		}
+
+		&-taxonomy {
+			padding: 8px 14px;
+			border-radius: 0 0 6px 6px;
+			display: inline-block;
+			font-family: DaytonaRegular, sans-serif;
+			font-size: 0.9411rem;
+			line-height: 1;
+			letter-spacing: -0.17px;
+			background: #fff;
+			color: var(--leadership-blue);
+		}
+
+		h3 {
+			color:#fff;
+			margin: 30px 0 0;
+			font-family: aptos-display, sans-serif;
+			font-size: 1.5rem;
+			line-height: 1.125;
+			letter-spacing: -0.24px;
+			font-weight: 700;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			display: -webkit-box;
+			line-clamp: 4;
+			-webkit-line-clamp: 4;
+			-webkit-box-orient: vertical;
+		}
+
+		&-link {
+			color: #fff;
+			font-family: aptos-display, sans-serif;
+			font-weight: 700;
+			font-size: 1.25rem;
+			line-height: 1;
+			letter-spacing: -0.2px;
+			display: flex;
+			align-items: center;
+
+			&:hover {
+				color: #fff;
+			}
+
+			&::after {
+				background-image: var(--btn-arrow);
+				background-repeat: no-repeat;
+				content: "";
+				display: inline-block;
+				width: 8px;
+				height: 8px;
+				margin-left: 4px;
+				transition: transform 0.3s ease;
+			}
+		}
+
+		&:hover {
+			a::after {
+				transform: rotate(45deg);
+			}
+		}
+
+		&-thumbnail {
+			height: 198px;
+		}
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
 	}
 }

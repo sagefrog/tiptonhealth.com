@@ -23,14 +23,6 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
   }
 
   /**
-   * Get widget title.
-   */
-  public function get_title()
-  {
-    return __('SF Resources Cards Grid', 'sagefrog');
-  }
-
-  /**
    * Get widget icon.
    */
   public function get_icon()
@@ -68,15 +60,6 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
       ]
     );
 
-    $this->add_control(
-      'title',
-      [
-        'label' => __('Title', 'sagefrog'),
-        'type' => \Elementor\Controls_Manager::TEXT,
-        'default' => __('Widget Title', 'sagefrog'),
-      ]
-    );
-
     $this->end_controls_section();
 
     // Style Tab
@@ -108,9 +91,59 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
   protected function render()
   {
     $settings = $this->get_settings_for_display();
+    $resources_query = new \WP_Query([
+      'post_type' => 'resources',
+      'post_status' => 'publish',
+      'posts_per_page' => 8,
+      'orderby' => 'date',
+      'order' => 'DESC',
+      'no_found_rows' => true,
+      'ignore_sticky_posts' => true,
+    ]);
     ?>
     <div class="sf-resources-cards-grid">
-      <h2 class="sf-resources-cards-grid__title"><?php echo esc_html($settings['title']); ?></h2>
+      <?php if ($resources_query->have_posts()) : ?>
+        <div class="sf-resources-cards-grid__items">
+          <?php while ($resources_query->have_posts()) : $resources_query->the_post(); ?>
+            <article class="sf-resources-cards-grid__item">
+              <div class="sf-resources-cards-grid__item-top">
+                <?php
+                $resource_type_terms = get_the_terms(get_the_ID(), 'resource_type');
+                $resource_type_slug = '';
+                $resource_link_text = __('View', 'sagefrog');
+
+                if (! is_wp_error($resource_type_terms) && ! empty($resource_type_terms)) :
+                  $resource_type_slug = sanitize_title($resource_type_terms[0]->slug);
+                ?>
+                  <div class="sf-resources-cards-grid__item-taxonomy"><?php echo esc_html($resource_type_terms[0]->name); ?></div>
+                <?php endif; ?>
+
+                <?php
+                if (in_array($resource_type_slug, ['blog', 'news'], true)) {
+                  $resource_link_text = __('Read', 'sagefrog');
+                } elseif ($resource_type_slug === 'webinar') {
+                  $resource_link_text = __('Watch', 'sagefrog');
+                }
+                ?>
+
+                <h3 class="sf-resources-cards-grid__item-title"><?php the_title(); ?></h3>
+                <a class="sf-resources-cards-grid__item-link" href="<?php echo esc_url(get_permalink()); ?>"><?php echo esc_html($resource_link_text); ?></a>
+              </div>
+              <div class="sf-resources-cards-grid__item-bottom">
+                <?php if (has_post_thumbnail()) : ?>
+                  <div class="sf-resources-cards-grid__item-thumbnail">
+                    <?php the_post_thumbnail('medium'); ?>
+                  </div>
+                <?php endif; ?>
+              </div>
+            </article>
+          <?php endwhile; ?>
+        </div>
+      <?php else : ?>
+        <p class="sf-resources-cards-grid__empty"><?php esc_html_e('No resources found.', 'sagefrog'); ?></p>
+      <?php endif; ?>
+
+      <?php wp_reset_postdata(); ?>
     </div>
     <?php
   }

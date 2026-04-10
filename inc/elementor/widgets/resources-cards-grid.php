@@ -23,6 +23,14 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
   }
 
   /**
+   * Get widget title.
+   */
+  public function get_title()
+  {
+    return __('SF Resources Cards Grid', 'sagefrog');
+  }
+
+  /**
    * Get widget icon.
    */
   public function get_icon()
@@ -51,38 +59,7 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
    */
   protected function register_controls()
   {
-    // Content Tab
-    $this->start_controls_section(
-      'content_section',
-      [
-        'label' => __('Content', 'sagefrog'),
-        'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
-      ]
-    );
-
-    $this->end_controls_section();
-
-    // Style Tab
-    $this->start_controls_section(
-      'style_section',
-      [
-        'label' => __('Style', 'sagefrog'),
-        'tab' => \Elementor\Controls_Manager::TAB_STYLE,
-      ]
-    );
-
-    $this->add_control(
-      'title_color',
-      [
-        'label' => __('Title Color', 'sagefrog'),
-        'type' => \Elementor\Controls_Manager::COLOR,
-        'selectors' => [
-          '{{WRAPPER}} .sf-resources-cards-grid__title' => 'color: {{VALUE}}',
-        ],
-      ]
-    );
-
-    $this->end_controls_section();
+    // No editable controls are needed for this widget.
   }
 
   /**
@@ -90,7 +67,6 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
    */
   protected function render()
   {
-    $settings = $this->get_settings_for_display();
     $resources_query = new \WP_Query([
       'post_type' => 'resources',
       'post_status' => 'publish',

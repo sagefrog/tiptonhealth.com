@@ -9,7 +9,9 @@ type SwiperInstance = {
 };
 
 type ElementorFrontendWindow = Window & {
-	Swiper?: new (...args: [HTMLElement, Record<string, unknown>]) => SwiperInstance;
+	Swiper?: new (
+		...args: [HTMLElement, Record<string, unknown>]
+	) => SwiperInstance;
 	elementorFrontend?: {
 		utils?: {
 			swiper?: new (
@@ -59,7 +61,9 @@ function getSwiperOptions(widget: HTMLElement) {
 }
 
 function setCarouselClasses(widget: HTMLElement, active: boolean) {
-	const items = widget.querySelector<HTMLElement>('.sf-resources-cards-grid__items');
+	const items = widget.querySelector<HTMLElement>(
+		'.sf-resources-cards-grid__items',
+	);
 	if (!items) {
 		return;
 	}
@@ -75,7 +79,9 @@ function setCarouselClasses(widget: HTMLElement, active: boolean) {
 	});
 }
 
-async function createSwiper(widget: HTMLElement): Promise<SwiperInstance | null> {
+async function createSwiper(
+	widget: HTMLElement,
+): Promise<SwiperInstance | null> {
 	const globalWindow = window as ElementorFrontendWindow;
 	const options = getSwiperOptions(widget);
 	const swiperHandler = globalWindow.elementorFrontend?.utils?.swiper;
@@ -129,7 +135,9 @@ function bindWidget(widget: HTMLElement) {
 }
 
 function initWidgetsInScope(scope: ParentNode = document) {
-	const widgets = scope.querySelectorAll<HTMLElement>('.sf-resources-cards-grid');
+	const widgets = scope.querySelectorAll<HTMLElement>(
+		'.sf-resources-cards-grid',
+	);
 	widgets.forEach((widget) => {
 		bindWidget(widget);
 	});
@@ -153,7 +161,9 @@ export function initSfResourcesCardsGrid() {
 		globalWindow.elementorFrontend?.hooks?.addAction(
 			'frontend/element_ready/resources_cards_grid.default',
 			(scope: unknown) => {
-				const jqueryScope = scope as { get?: (index: number) => HTMLElement | undefined };
+				const jqueryScope = scope as {
+					get?: (index: number) => HTMLElement | undefined;
+				};
 				const element = jqueryScope.get?.(0);
 				if (element) {
 					initWidgetsInScope(element);

@@ -59,7 +59,65 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
    */
   protected function register_controls()
   {
-    // No editable controls are needed for this widget.
+    $this->start_controls_section(
+      'content_section',
+      [
+        'label' => __('Content', 'sagefrog'),
+        'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+      ]
+    );
+
+    $this->add_control(
+      'resource_selection_mode',
+      [
+        'label' => __('Resources Source', 'sagefrog'),
+        'type' => \Elementor\Controls_Manager::SELECT,
+        'default' => 'recent',
+        'options' => [
+          'recent' => __('Most Recent', 'sagefrog'),
+          'manual' => __('Manual Selection', 'sagefrog'),
+        ],
+      ]
+    );
+
+    $this->add_control(
+      'manual_resource_ids',
+      [
+        'label' => __('Select Resources', 'sagefrog'),
+        'type' => \Elementor\Controls_Manager::SELECT2,
+        'multiple' => true,
+        'label_block' => true,
+        'options' => $this->get_resource_options(),
+        'condition' => [
+          'resource_selection_mode' => 'manual',
+        ],
+      ]
+    );
+
+    $this->end_controls_section();
+  }
+
+  /**
+   * Build options list for manual resource selection.
+   */
+  private function get_resource_options(): array
+  {
+    $resources = get_posts([
+      'post_type' => 'resources',
+      'post_status' => 'publish',
+      'posts_per_page' => -1,
+      'orderby' => 'date',
+      'order' => 'DESC',
+      'fields' => 'ids',
+      'no_found_rows' => true,
+    ]);
+
+    $options = [];
+    foreach ($resources as $resource_id) {
+      $options[(string) $resource_id] = get_the_title($resource_id);
+    }
+
+    return $options;
   }
 
   /**
@@ -67,15 +125,35 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
    */
   protected function render()
   {
-    $resources_query = new \WP_Query([
+    $settings = $this->get_settings_for_display();
+    $selection_mode = $settings['resource_selection_mode'] ?? 'recent';
+
+    $query_args = [
       'post_type' => 'resources',
       'post_status' => 'publish',
       'posts_per_page' => 8,
-      'orderby' => 'date',
-      'order' => 'DESC',
       'no_found_rows' => true,
       'ignore_sticky_posts' => true,
-    ]);
+    ];
+
+    if ($selection_mode === 'manual') {
+      $selected_ids = array_map('absint', $settings['manual_resource_ids'] ?? []);
+      $selected_ids = array_values(array_filter($selected_ids));
+
+      if (! empty($selected_ids)) {
+        $selected_ids = array_slice($selected_ids, 0, 8);
+        $query_args['post__in'] = $selected_ids;
+        $query_args['orderby'] = 'post__in';
+        $query_args['posts_per_page'] = count($selected_ids);
+      } else {
+        $query_args['post__in'] = [0];
+      }
+    } else {
+      $query_args['orderby'] = 'date';
+      $query_args['order'] = 'DESC';
+    }
+
+    $resources_query = new \WP_Query($query_args);
     ?>
     <div class="sf-resources-cards-grid">
       <?php if ($resources_query->have_posts()) : ?>

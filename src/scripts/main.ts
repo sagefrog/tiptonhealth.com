@@ -9,3 +9,6 @@ import '../styles/main.scss';
 // Build the main TS file
 // ... other TS files imports
 import './modules/example.ts';
+import { initSfResourcesCardsGrid } from './widgets/resources-cards-grid';
+
+initSfResourcesCardsGrid();

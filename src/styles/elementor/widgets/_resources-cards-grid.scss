@@ -170,4 +170,91 @@
 			object-fit: cover;
 		}
 	}
+
+	&__carousel-nav {
+		display: none;
+	}
+
+	@media (width <= 768px) {
+		&--carousel-active &__carousel-nav {
+			margin-top: 30px;
+			display: flex;
+			justify-content: flex-start;
+			gap: 12px;
+			padding-right: 20px;
+		}
+
+		&__carousel-button {
+			appearance: none;
+			border: 0;
+			padding: 10px 14px;
+			border-radius: 999px;
+			font-family: aptos-display, sans-serif;
+			font-size: 0.95rem;
+			font-weight: 700;
+			line-height: 1;
+			color: #fff;
+			background-color: var(--leadership-blue);
+			cursor: pointer;
+		}
+
+		&__carousel-button--next {
+			width: 40px;
+			height: 40px;
+			padding: 0;
+			border-radius: 6px;
+			background-color: transparent;
+			background-image: url('data:image/svg+xml,%3Csvg%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%226%22%20transform%3D%22matrix(-1%200%200%201%2040%200)%22%20fill%3D%22%23002855%22%2F%3E%3Cg%20clip-path%3D%22url(%23clip0_3781_1867)%22%3E%3Cpath%20d%3D%22M28.493%2018.2343L17.992%207.52509C17.3077%206.82692%2016.1981%206.82692%2015.5137%207.52509C14.8294%208.22326%2014.8294%209.35532%2015.5137%2010.0535L24.7736%2019.5005L15.5099%2028.9514C14.8255%2029.6496%2014.8255%2030.7816%2015.5099%2031.4798C16.1942%2032.178%2017.3038%2032.178%2017.9882%2031.4798L28.4853%2020.7667C29.1696%2020.0685%2029.1696%2018.9364%2028.4853%2018.2383H28.4891L28.493%2018.2343Z%22%20fill%3D%22%2300C4B3%22%2F%3E%3C%2Fg%3E%3Cdefs%3E%3CclipPath%20id%3D%22clip0_3781_1867%22%3E%3Crect%20width%3D%2214%22%20height%3D%2225%22%20fill%3D%22white%22%20transform%3D%22matrix(-1%200%200%201%2029%207)%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3C%2Fsvg%3E');
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: 40px 40px;
+			font-size: 0;
+			line-height: 0;
+		}
+
+		&__carousel-button--prev {
+			width: 40px;
+			height: 40px;
+			padding: 0;
+			border-radius: 6px;
+			background-color: transparent;
+			background-image: url('data:image/svg+xml,%3Csvg%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23002855%22%2F%3E%3Cg%20clip-path%3D%22url(%23clip0_3781_1874)%22%3E%3Cpath%20d%3D%22M11.507%2018.2343L22.008%207.52509C22.6923%206.82692%2023.8019%206.82692%2024.4863%207.52509C25.1706%208.22326%2025.1706%209.35532%2024.4863%2010.0535L15.2264%2019.5005L24.4901%2028.9514C25.1745%2029.6496%2025.1745%2030.7816%2024.4901%2031.4798C23.8058%2032.178%2022.6962%2032.178%2022.0118%2031.4798L11.5147%2020.7667C10.8304%2020.0685%2010.8304%2018.9364%2011.5147%2018.2383H11.5109L11.507%2018.2343Z%22%20fill%3D%22%2300C4B3%22%2F%3E%3C%2Fg%3E%3Cdefs%3E%3CclipPath%20id%3D%22clip0_3781_1874%22%3E%3Crect%20width%3D%2214%22%20height%3D%2225%22%20fill%3D%22white%22%20transform%3D%22translate(11%207)%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3C%2Fsvg%3E');
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: 40px 40px;
+			font-size: 0;
+			line-height: 0;
+		}
+
+		&--carousel-active &__carousel-button {
+			background-color: rgb(0 0 0 / 24%);
+			backdrop-filter: blur(2px);
+		}
+
+		&__carousel-button.swiper-button-disabled {
+			opacity: 0.45;
+			cursor: default;
+		}
+
+		&--carousel-active {
+			overflow: visible;
+			padding-right: 20px;
+		}
+
+		&--carousel-active &__items {
+			display: flex;
+			gap: 0;
+		}
+
+		&--carousel-active &__item {
+			width: 305px;
+			flex-shrink: 0;
+			opacity: 1;
+			transition: opacity 0.3s ease;
+		}
+
+		&--carousel-active &__item:not(.swiper-slide-active) {
+			opacity: 0.5;
+		}
+	}
 }

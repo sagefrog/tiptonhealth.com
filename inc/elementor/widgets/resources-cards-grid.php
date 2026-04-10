@@ -151,6 +151,14 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
             </article>
           <?php endwhile; ?>
         </div>
+        <div class="sf-resources-cards-grid__carousel-nav" aria-label="<?php esc_attr_e('Carousel navigation', 'sagefrog'); ?>">
+          <button type="button" class="sf-resources-cards-grid__carousel-button sf-resources-cards-grid__carousel-button--prev" aria-label="<?php esc_attr_e('Previous slide', 'sagefrog'); ?>">
+            <?php esc_html_e('Previous', 'sagefrog'); ?>
+          </button>
+          <button type="button" class="sf-resources-cards-grid__carousel-button sf-resources-cards-grid__carousel-button--next" aria-label="<?php esc_attr_e('Next slide', 'sagefrog'); ?>">
+            <?php esc_html_e('Next', 'sagefrog'); ?>
+          </button>
+        </div>
       <?php else : ?>
         <p class="sf-resources-cards-grid__empty"><?php esc_html_e('No resources found.', 'sagefrog'); ?></p>
       <?php endif; ?>

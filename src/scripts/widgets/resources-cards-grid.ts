@@ -4,10 +4,12 @@
 
 /* eslint-disable no-undef, no-unused-vars */
 
+// Minimal Swiper instance contract this widget relies on.
 type SwiperInstance = {
 	destroy: (...args: [boolean?, boolean?]) => void;
 };
 
+// Window shape for the Elementor frontend runtime and optional Swiper fallback.
 type ElementorFrontendWindow = Window & {
 	Swiper?: new (
 		...args: [HTMLElement, Record<string, unknown>]
@@ -31,9 +33,14 @@ type ElementorFrontendWindow = Window & {
 };
 
 const MOBILE_BREAKPOINT = '(max-width: 768px)';
+
+// Track active Swiper instances per widget root so we can cleanly destroy on desktop.
 const swiperInstances = new WeakMap<HTMLElement, SwiperInstance>();
+
+// Track resize listeners so each widget binds exactly one handler.
 const resizeHandlers = new WeakMap<HTMLElement, () => void>();
 
+// Build Swiper config and wire the custom previous/next buttons when available.
 function getSwiperOptions(widget: HTMLElement) {
 	const prevButton = widget.querySelector<HTMLElement>(
 		'.sf-resources-cards-grid__carousel-button--prev',
@@ -60,6 +67,7 @@ function getSwiperOptions(widget: HTMLElement) {
 	return options;
 }
 
+// Toggle DOM classes needed by Swiper only when carousel mode is active.
 function setCarouselClasses(widget: HTMLElement, active: boolean) {
 	const items = widget.querySelector<HTMLElement>(
 		'.sf-resources-cards-grid__items',
@@ -79,6 +87,7 @@ function setCarouselClasses(widget: HTMLElement, active: boolean) {
 	});
 }
 
+// Create a Swiper instance using Elementor's helper first, with global fallback.
 async function createSwiper(
 	widget: HTMLElement,
 ): Promise<SwiperInstance | null> {
@@ -98,6 +107,9 @@ async function createSwiper(
 	return null;
 }
 
+// Mobile-only carousel behavior:
+// - initialize once when entering mobile
+// - destroy and reset classes when leaving mobile
 async function toggleCarousel(widget: HTMLElement) {
 	const isMobile = window.matchMedia(MOBILE_BREAKPOINT).matches;
 	const instance = swiperInstances.get(widget);
@@ -118,6 +130,7 @@ async function toggleCarousel(widget: HTMLElement) {
 	}
 }
 
+// Setup a single widget instance and register responsive lifecycle hooks.
 function bindWidget(widget: HTMLElement) {
 	if (!widget.querySelector('.sf-resources-cards-grid__items')) {
 		return;
@@ -134,6 +147,7 @@ function bindWidget(widget: HTMLElement) {
 	void toggleCarousel(widget);
 }
 
+// Initialize all matching widgets in a scope (document or Elementor-rendered subtree).
 function initWidgetsInScope(scope: ParentNode = document) {
 	const widgets = scope.querySelectorAll<HTMLElement>(
 		'.sf-resources-cards-grid',
@@ -144,6 +158,7 @@ function initWidgetsInScope(scope: ParentNode = document) {
 }
 
 export function initSfResourcesCardsGrid() {
+	// Initial load support for both immediate and deferred DOM readiness.
 	if (document.readyState === 'loading') {
 		document.addEventListener('DOMContentLoaded', () => {
 			initWidgetsInScope();
@@ -157,6 +172,7 @@ export function initSfResourcesCardsGrid() {
 		return;
 	}
 
+	// Elementor editor/frontend hook so widgets added dynamically are initialized too.
 	globalWindow.jQuery(window).on('elementor/frontend/init', () => {
 		globalWindow.elementorFrontend?.hooks?.addAction(
 			'frontend/element_ready/resources_cards_grid.default',

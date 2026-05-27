@@ -5,7 +5,7 @@
     "active": true,
     "taxonomy": "topic",
     "object_type": [
-        "resources"
+        "sf_resources"
     ],
     "advanced_configuration": 1,
     "import_source": "",
@@ -68,10 +68,10 @@
         "default_term_enabled": "0"
     },
     "sort": 0,
-    "meta_box": "disabled",
+    "meta_box": "default",
     "meta_box_cb": "",
     "meta_box_sanitize_cb": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1775679049
+    "modified": 1779305654
 }

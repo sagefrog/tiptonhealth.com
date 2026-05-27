@@ -11,6 +11,8 @@ function register_sf_elementor_widgets($widgets_manager)
   require_once(__DIR__ . '/widgets/sample-widget.php');
   require_once(__DIR__ . '/widgets/content-block-richtext.php');
   require_once(__DIR__ . '/widgets/resources-cards-grid.php');
+   require_once(__DIR__ . '/widgets/resources-recent-posts.php');
+
 
 
 
@@ -19,6 +21,7 @@ function register_sf_elementor_widgets($widgets_manager)
   $widgets_manager->register(new \SF_Sample_Widget());
   $widgets_manager->register(new \SF_Content_Block_Richtext_Widget());
   $widgets_manager->register(new \SF_ResourcesCardsGrid_Widget());
+  $widgets_manager->register(new \SF_Resources_Recent_Posts_Widget());
 }
 add_action('elementor/widgets/register', 'register_sf_elementor_widgets');
 

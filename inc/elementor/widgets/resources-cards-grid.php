@@ -129,7 +129,7 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
     $selection_mode = $settings['resource_selection_mode'] ?? 'recent';
 
     $query_args = [
-      'post_type' => 'resources',
+      'post_type' => 'sf_resources',
       'post_status' => 'publish',
       'posts_per_page' => 8,
       'no_found_rows' => true,
@@ -173,7 +173,7 @@ class SF_ResourcesCardsGrid_Widget extends \Elementor\Widget_Base
               >
                 <div class="sf-resources-cards-grid__item-top">
                   <?php
-                  $resource_type_terms = get_the_terms(get_the_ID(), 'resource_type');
+                  $resource_type_terms = get_the_terms(get_the_ID(), 'sf_resource_types');
                   $resource_type_slug = '';
                   $resource_link_text = __('View', 'sagefrog');
 

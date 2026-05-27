@@ -1,0 +1,134 @@
+.sf-recent-posts {
+	color: #002855;
+
+	&__items {
+		display: flex;
+		gap: 80px;
+		justify-content: center;
+		flex-wrap: wrap;
+	}
+
+	&__item {
+		max-width: 350px;
+	}
+
+	&__image {
+		margin-bottom: 20px;
+
+		img {
+			border-radius: 15px;
+			max-height: 200px;
+			object-fit: cover;
+			width: 100%;
+		}
+	}
+
+	&__type {
+		font-family: var(--e-global-typography-de953c7-font-family), sans-serif;
+		font-size: var(--e-global-typography-de953c7-font-size);
+		font-weight: var(--e-global-typography-de953c7-font-weight);
+		line-height: var(--e-global-typography-de953c7-line-height);
+		letter-spacing: var(--e-global-typography-de953c7-letter-spacing);
+		color: #0055b8;
+	}
+
+	&__title {
+		font-family: aptos-display, sans-serif;
+		font-size: 22px;
+		font-weight: 700;
+		line-height: 26px;
+		letter-spacing: -0.22px;
+		color: #003b71;
+		margin: 5px 0 10px;
+	}
+
+	&__title,
+	&__excerpt {
+		display: -webkit-box;
+		line-clamp: 3;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	&__excerpt {
+		font-family: var(--e-global-typography-ff070a8-font-family), sans-serif;
+		font-size: var(--e-global-typography-ff070a8-font-size);
+		font-weight: var(--e-global-typography-ff070a8-font-weight);
+		line-height: var(--e-global-typography-ff070a8-line-height);
+		letter-spacing: var(--e-global-typography-ff070a8-letter-spacing);
+		color: #002855;
+		margin-bottom: 15px;
+	}
+
+	&__button {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		cursor: pointer;
+		font-family: aptos-display, sans-serif;
+		font-size: 22px;
+		font-style: normal;
+		font-weight: 700;
+		line-height: 23px;
+		letter-spacing: -0.22px;
+		color: #0055b8;
+
+		&::after {
+			content: '';
+			width: 8px;
+			height: 8px;
+			display: inline-block;
+			background-color: #f13200;
+			mask-image: var(--btn-arrow);
+			mask-repeat: no-repeat;
+			mask-size: contain;
+			transition: all 0.3s ease;
+		}
+
+		&:hover {
+			color: #00a596;
+
+			&::after {
+				transform: rotate(45deg);
+				margin-left: 2px;
+			}
+		}
+	}
+
+	&--sidebar {
+		.sf-recent-posts__items {
+			flex-direction: column;
+			gap: 35px;
+		}
+
+		.sf-recent-posts__button {
+			color: #0055b8;
+			font-size: 19px;
+			font-style: normal;
+			font-weight: 700;
+			line-height: 20px;
+			font-family: aptos-display, sans-serif;
+			transition: color 0.3s ease;
+		}
+	}
+
+	@media screen and (width <= 800px) {
+		&__items {
+			gap: 40px;
+		}
+
+		&__image {
+			margin-bottom: 17px;
+		}
+
+		&__title {
+			margin-bottom: 8px;
+		}
+
+		&__excerpt {
+			margin-bottom: 9px;
+		}
+	}
+}

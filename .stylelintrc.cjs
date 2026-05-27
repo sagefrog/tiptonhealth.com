@@ -8,7 +8,7 @@ module.exports = {
     'block-no-empty': true,
     'no-duplicate-selectors': true,
     'font-family-no-duplicate-names': true,
-    'selector-class-pattern': '^[a-z][a-z0-9]*(-[a-z0-9]+)*$',
+    'selector-class-pattern': '^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$',
     'no-empty-source': null,
     'selector-id-pattern': null,
   },
